@@ -1,0 +1,175 @@
+/* T-6 · Obituaries. Muted, low-motion treatment; all styles are page-scoped. */
+.page-dash-obituaries { --obit-ink: #273c35; --obit-muted: #6e7c76; --obit-line: #e0e5e1; --obit-paper: #fbfaf7; --obit-card: #fff; --obit-accent: #756d7a; --obit-soft: #f1f0ed; color: var(--obit-ink); }
+.page-dash-obituaries * { box-sizing: border-box; }
+.page-dash-obituaries .obit-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr); gap: 26px; align-items: center; overflow: hidden; border: 1px solid #dcdedc; border-radius: 28px; background: linear-gradient(125deg,#f4f2ed 0%,#ecece8 54%,#e4e7e2 100%); padding: clamp(24px,4vw,44px); }
+.page-dash-obituaries .obit-eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #7c7279; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.page-dash-obituaries .obit-hero h1 { margin: 12px 0 0; color: #303e39; font: 650 clamp(2.2rem,5vw,4rem)/1.02 var(--font-display); letter-spacing: -.045em; }
+.page-dash-obituaries .obit-hero-copy > p { max-width: 58ch; margin: 13px 0 0; color: #69766f; font-size: 15px; line-height: 1.7; }
+.page-dash-obituaries .obit-hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.page-dash-obituaries .obit-button,.page-dash-obituaries .obit-primary-button,.page-dash-obituaries .obit-quiet-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; border: 1px solid #d8ded9; border-radius: 11px; background: #fff; padding: 0 14px; color: #46574f; font-size: 12px; font-weight: 750; text-decoration: none; cursor: pointer; transition: background .18s ease,border-color .18s ease,transform .18s ease; }
+.page-dash-obituaries .obit-button:hover,.page-dash-obituaries .obit-primary-button:hover,.page-dash-obituaries .obit-quiet-button:hover { transform: translateY(-1px); border-color: #a9b4ac; background: #f8f9f7; }
+.page-dash-obituaries .obit-button-primary,.page-dash-obituaries .obit-primary-button { border-color: #546c60; background: #53695e; color: #fff; }
+.page-dash-obituaries .obit-button-primary:hover,.page-dash-obituaries .obit-primary-button:hover { border-color: #435b4f; background: #435b4f; }
+.page-dash-obituaries .obit-button-quiet { background: rgb(255 255 255 / .56); }
+.page-dash-obituaries .obit-remembered { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-left: 1px solid #d4d9d5; padding: 6px 0 6px 26px; }
+.page-dash-obituaries .obit-remembered > strong { color: #485951; font: 650 52px/1 var(--font-display); }
+.page-dash-obituaries .obit-remembered > span:not(.obit-memory-badge) { color: #56665e; font-size: 13px; font-weight: 700; }
+.page-dash-obituaries .obit-remembered small { color: #8a938e; font-size: 10px; }
+.page-dash-obituaries .obit-memory-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #ded7df; border-radius: 999px; background: #f5f1f4; padding: 6px 9px; color: #6c5f6e; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.page-dash-obituaries .obit-memory-badge svg { color: #877585; }
+.page-dash-obituaries .obit-section-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 32px; }
+.page-dash-obituaries .obit-section-nav a { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; border: 1px solid #e2e6e2; border-radius: 999px; background: #fff; padding: 0 11px; color: #728078; font-size: 10px; font-weight: 700; text-decoration: none; }
+.page-dash-obituaries .obit-section-nav a:hover { border-color: #b8c2ba; color: #3e5749; }
+.page-dash-obituaries .obit-section { margin-top: 42px; scroll-margin-top: 24px; }
+.page-dash-obituaries .obit-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.page-dash-obituaries .obit-section-heading h2 { margin: 5px 0 0; color: #34463d; font: 620 clamp(1.55rem,2.7vw,2.15rem)/1.15 var(--font-display); letter-spacing: -.025em; }
+.page-dash-obituaries .obit-section-heading p { max-width: 65ch; margin: 7px 0 0; color: #7c8981; font-size: 12px; line-height: 1.6; }
+.page-dash-obituaries .obit-section-count { flex: 0 0 auto; border: 1px solid #e0e5e0; border-radius: 999px; background: #fff; padding: 7px 11px; color: #79877e; font-size: 10px; font-weight: 750; }
+.page-dash-obituaries .obit-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.page-dash-obituaries .obit-card { display: flex; min-height: 260px; flex-direction: column; border: 1px solid #e0e4e0; border-radius: 20px; background: linear-gradient(145deg,#fff,#fafaf7); padding: 17px; box-shadow: 0 10px 26px -24px rgb(39 60 53 / .55); }
+.page-dash-obituaries .obit-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.page-dash-obituaries .obit-avatar { position: relative; display: inline-grid; width: 66px; height: 66px; flex: 0 0 auto; place-items: center; overflow: hidden; border: 2px solid #fff; border-radius: 19px; background: #e9e9e3; color: #777b71; box-shadow: 0 2px 10px rgb(34 48 40 / .1); }
+.page-dash-obituaries .obit-avatar img { object-fit: cover; filter: saturate(.7); }
+.page-dash-obituaries .obit-avatar.is-large { width: 84px; height: 84px; border-radius: 24px; }
+.page-dash-obituaries .obit-card-copy { margin-top: 16px; }
+.page-dash-obituaries .obit-years { margin: 0; color: #8a918c; font-size: 10px; font-weight: 750; letter-spacing: .08em; }
+.page-dash-obituaries .obit-card h3 { margin: 5px 0 0; color: #32443b; font: 650 20px/1.18 var(--font-display); }
+.page-dash-obituaries .obit-card-relation { margin: 6px 0 0; color: #68766e; font-size: 11px; }
+.page-dash-obituaries .obit-card-branch { margin: 4px 0 0; color: #9aa19b; font-size: 10px; }
+.page-dash-obituaries .obit-read-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; border: 0; border-top: 1px solid #ecefeb; background: transparent; padding: 11px 0 0; color: #53685b; font-size: 11px; font-weight: 800; text-align: left; cursor: pointer; }
+.page-dash-obituaries .obit-read-button:hover { color: #304d3c; }
+.page-dash-obituaries .obit-empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; border: 1px solid #e6e9e5; border-radius: 16px; background: #fafaf8; padding: 18px; }
+.page-dash-obituaries .obit-empty-state > span:first-child { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #eceee9; color: #777f78; }
+.page-dash-obituaries .obit-empty-state strong { color: #4d5d54; font-size: 12px; }
+.page-dash-obituaries .obit-empty-state p { margin: 0; color: #828c85; font-size: 11px; line-height: 1.55; }
+.page-dash-obituaries .obit-empty-state .obit-primary-button,.page-dash-obituaries .obit-empty-state .obit-inline-link { margin-top: 5px; }
+.page-dash-obituaries .obit-section-empty { min-height: 185px; align-items: center; justify-content: center; text-align: center; }
+.page-dash-obituaries .obit-wall-shell { border: 1px solid #e2e6e2; border-radius: 20px; background: #fff; padding: 16px; }
+.page-dash-obituaries .obit-wall-select { max-width: 360px; margin-bottom: 18px; }
+.page-dash-obituaries .obit-field { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #637168; font-size: 10px; font-weight: 750; }
+.page-dash-obituaries .obit-field input,.page-dash-obituaries .obit-field textarea,.page-dash-obituaries .obit-field select { width: 100%; min-height: 40px; border: 1px solid #dfe5df; border-radius: 10px; background: #fff; padding: 9px 11px; color: #33483b; font: 500 12px/1.45 var(--font-sans); outline: none; }
+.page-dash-obituaries .obit-field textarea { resize: vertical; }
+.page-dash-obituaries .obit-field input:focus,.page-dash-obituaries .obit-field textarea:focus,.page-dash-obituaries .obit-field select:focus { border-color: #899d8e; box-shadow: 0 0 0 3px rgb(117 135 121 / .13); }
+.page-dash-obituaries .obit-field small { color: #8b958e; font-size: 9px; font-weight: 500; line-height: 1.5; }
+.page-dash-obituaries .obit-condolence-wall { display: flex; flex-direction: column; gap: 14px; }
+.page-dash-obituaries .obit-wall-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.page-dash-obituaries .obit-wall-heading h3,.page-dash-obituaries .obit-detail-panel h3 { margin: 4px 0 0; color: #3b4d43; font: 620 20px/1.2 var(--font-display); }
+.page-dash-obituaries .obit-wall-heading p:not(.obit-panel-eyebrow) { margin: 5px 0 0; color: #879188; font-size: 10px; }
+.page-dash-obituaries .obit-messages { display: grid; gap: 8px; }
+.page-dash-obituaries .obit-message { display: flex; gap: 10px; border: 1px solid #ecefeb; border-radius: 14px; background: #fcfcfa; padding: 12px; }
+.page-dash-obituaries .obit-message-avatar { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: #e8ede8; color: #52665a; font-size: 12px; font-weight: 800; }
+.page-dash-obituaries .obit-message > div { min-width: 0; flex: 1; }
+.page-dash-obituaries .obit-message-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.page-dash-obituaries .obit-message-head strong { color: #4b5c52; font-size: 10px; }
+.page-dash-obituaries .obit-message-head time { color: #98a099; font-size: 9px; }
+.page-dash-obituaries .obit-message p { margin: 6px 0 0; color: #66756b; font-size: 11px; line-height: 1.6; white-space: pre-wrap; }
+.page-dash-obituaries .obit-wall-empty { min-height: 145px; align-items: center; justify-content: center; text-align: center; }
+.page-dash-obituaries .obit-moderation { border-top: 1px solid #ecefeb; padding-top: 11px; }
+.page-dash-obituaries .obit-card-tag { display: block; color: #89938c; font-size: 8px; font-weight: 850; letter-spacing: .12em; }
+.page-dash-obituaries .obit-pending-message { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #ecefeb; padding: 10px 0; color: #727f76; font-size: 10px; }
+.page-dash-obituaries .obit-pending-message > div { display: flex; gap: 6px; }
+.page-dash-obituaries .obit-pending-message button { display: inline-flex; min-height: 31px; align-items: center; gap: 4px; border: 1px solid #dfe5df; border-radius: 8px; background: #fff; padding: 0 8px; color: #54695b; font-size: 9px; font-weight: 750; cursor: pointer; }
+.page-dash-obituaries .obit-anniversary-list { display: grid; gap: 9px; }
+.page-dash-obituaries .obit-anniversary-card { display: flex; align-items: center; gap: 13px; border: 1px solid #e2e6e2; border-radius: 16px; background: #fff; padding: 14px; }
+.page-dash-obituaries .obit-anniversary-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #eeefeb; color: #747b72; }
+.page-dash-obituaries .obit-anniversary-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.page-dash-obituaries .obit-anniversary-copy strong { color: #4b5d52; font-size: 12px; }
+.page-dash-obituaries .obit-anniversary-copy p { margin: 0; color: #7e8a81; font-size: 10px; }
+.page-dash-obituaries .obit-archive-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; border: 1px solid #e3e7e3; border-radius: 16px; background: #f8f9f6; padding: 13px; }
+.page-dash-obituaries .obit-archive-filters .obit-field { width: min(210px,100%); }
+.page-dash-obituaries .obit-archive-filters > span { margin: 0 0 10px auto; color: #879188; font-size: 10px; }
+.page-dash-obituaries .obit-archive-list { overflow: hidden; margin-top: 10px; border: 1px solid #e4e8e4; border-radius: 16px; background: #fff; }
+.page-dash-obituaries .obit-archive-row { display: flex; align-items: center; gap: 11px; border-bottom: 1px solid #eef0ed; padding: 11px 13px; }
+.page-dash-obituaries .obit-archive-row:last-child { border-bottom: 0; }
+.page-dash-obituaries .obit-archive-row .obit-avatar { width: 42px; height: 42px; border-radius: 12px; }
+.page-dash-obituaries .obit-archive-row > div { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.page-dash-obituaries .obit-archive-row strong { overflow: hidden; color: #4d5e54; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.page-dash-obituaries .obit-archive-row span { color: #89938c; font-size: 9px; }
+.page-dash-obituaries .obit-text-button,.page-dash-obituaries .obit-inline-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 5px; color: #536c5b; font-size: 10px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.page-dash-obituaries .obit-text-button:hover,.page-dash-obituaries .obit-inline-link:hover { color: #314c39; text-decoration: underline; }
+.page-dash-obituaries .obit-archive-empty { margin-top: 10px; }
+.page-dash-obituaries .obit-print-note { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: #939b95; font-size: 9px; }
+.page-dash-obituaries .obit-audit-section { margin-top: 38px; border: 1px solid #e4e8e4; border-radius: 19px; background: #fafaf8; padding: 17px; scroll-margin-top: 24px; }
+.page-dash-obituaries .obit-audit-section .obit-section-heading { margin-bottom: 12px; }
+.page-dash-obituaries .obit-audit-section .obit-section-heading > svg { flex: 0 0 auto; color: #738278; }
+.page-dash-obituaries .obit-audit-empty { display: flex; align-items: center; gap: 8px; border-radius: 12px; background: #f0f2ef; padding: 11px; color: #7c8880; font-size: 10px; }
+.page-dash-obituaries .obit-audit-empty > svg { flex: 0 0 auto; }
+.page-dash-obituaries .obit-audit-empty button { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; border: 0; background: transparent; color: #536a59; font-size: 10px; font-weight: 750; cursor: pointer; }
+.page-dash-obituaries .obit-audit-list { display: grid; gap: 1px; }
+.page-dash-obituaries .obit-audit-list article { display: flex; align-items: center; gap: 10px; border-top: 1px solid #e8ebe7; padding: 10px 0; }
+.page-dash-obituaries .obit-audit-mark { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #e8ede8; color: #5e7564; }
+.page-dash-obituaries .obit-audit-list article > div { min-width: 0; flex: 1; }
+.page-dash-obituaries .obit-audit-list strong { color: #56665c; font-size: 10px; }
+.page-dash-obituaries .obit-audit-list p { margin: 3px 0 0; color: #87918a; font-size: 9px; }
+.page-dash-obituaries .obit-audit-list time { color: #909992; font-size: 9px; }
+.page-dash-obituaries .obit-detail { display: flex; flex-direction: column; gap: 16px; }
+.page-dash-obituaries .obit-detail-hero { display: flex; align-items: center; gap: 12px; border-radius: 16px; background: #f4f4f0; padding: 13px; }
+.page-dash-obituaries .obit-detail-hero > div { display: flex; flex-direction: column; gap: 6px; }
+.page-dash-obituaries .obit-detail-hero > div > p { margin: 0; color: #77847b; font-size: 10px; }
+.page-dash-obituaries .obit-detail-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #e6e9e5; padding-bottom: 8px; }
+.page-dash-obituaries .obit-detail-tabs button { display: inline-flex; min-height: 36px; align-items: center; border: 1px solid transparent; border-radius: 9px; background: transparent; padding: 0 9px; color: #77847b; font-size: 9px; font-weight: 750; cursor: pointer; }
+.page-dash-obituaries .obit-detail-tabs button:hover { background: #f1f3ef; color: #425a4a; }
+.page-dash-obituaries .obit-detail-tabs button.is-active { border-color: #dde4dd; background: #edf1ec; color: #435b49; }
+.page-dash-obituaries .obit-detail-panel { min-height: 290px; }
+.page-dash-obituaries .obit-panel-eyebrow { margin: 0; color: #89818a; font-size: 8px; font-weight: 850; letter-spacing: .14em; }
+.page-dash-obituaries .obit-notice-copy h3 { margin-top: 7px; font-size: 24px; }
+.page-dash-obituaries .obit-notice-years { margin: 5px 0 0; color: #87918a; font-size: 10px; letter-spacing: .1em; }
+.page-dash-obituaries .obit-detail-photo { position: relative; height: 220px; overflow: hidden; margin-top: 14px; border-radius: 15px; background: #ecece7; }
+.page-dash-obituaries .obit-detail-photo img { object-fit: cover; filter: saturate(.72); }
+.page-dash-obituaries .obit-notice-text,.page-dash-obituaries .obit-life-story > p:not(.obit-panel-eyebrow),.page-dash-obituaries .obit-funeral > p:not(.obit-panel-eyebrow) { color: #65736a; font-size: 12px; line-height: 1.8; white-space: pre-wrap; }
+.page-dash-obituaries .obit-notice-copy blockquote { margin: 14px 0; border-left: 3px solid #c8c8bd; background: #f6f6f2; padding: 12px 14px; color: #58665d; font: italic 13px/1.65 var(--font-display); }
+.page-dash-obituaries .obit-record-note,.page-dash-obituaries .obit-source-note { color: #8a948c; font-size: 10px; }
+.page-dash-obituaries .obit-source-note { margin-top: 18px; border-top: 1px solid #e9ece8; padding-top: 9px; }
+.page-dash-obituaries .obit-timeline { position: relative; display: grid; gap: 0; margin: 17px 0 0; padding: 0 0 0 18px; list-style: none; }
+.page-dash-obituaries .obit-timeline::before { position: absolute; top: 5px; bottom: 5px; left: 4px; width: 1px; background: #d9ded9; content: ""; }
+.page-dash-obituaries .obit-timeline li { position: relative; display: grid; grid-template-columns: 42px 1fr; gap: 8px; padding: 0 0 15px; color: #66746b; font-size: 11px; line-height: 1.5; }
+.page-dash-obituaries .obit-timeline-year { color: #566c5d; font-weight: 850; }
+.page-dash-obituaries .obit-timeline-dot { position: absolute; top: 3px; left: -18px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #92998c; box-shadow: 0 0 0 1px #c5ccc5; }
+.page-dash-obituaries .obit-service-facts { display: grid; gap: 8px; margin: 13px 0; }
+.page-dash-obituaries .obit-service-facts div { border: 1px solid #e7eae6; border-radius: 12px; background: #fafaf8; padding: 10px; }
+.page-dash-obituaries .obit-service-facts dt { color: #89938c; font-size: 9px; }
+.page-dash-obituaries .obit-service-facts dd { margin: 4px 0 0; color: #55665b; font-size: 11px; font-weight: 750; }
+.page-dash-obituaries .obit-record-card,.page-dash-obituaries .obit-program { margin-top: 12px; border: 1px solid #e5e9e4; border-radius: 13px; background: #fbfbf9; padding: 12px; }
+.page-dash-obituaries .obit-record-card strong { display: block; margin-top: 6px; color: #526259; font-size: 11px; }
+.page-dash-obituaries .obit-record-card p,.page-dash-obituaries .obit-program p { margin: 5px 0 0; color: #79867d; font-size: 10px; line-height: 1.55; }
+.page-dash-obituaries .obit-program h4 { margin: 0; color: #58665d; font-size: 11px; }
+.page-dash-obituaries .obit-map-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; border: 1px solid #e1e6e1; border-radius: 10px; background: #fff; padding: 9px 11px; color: #53685a; font-size: 10px; font-weight: 750; text-decoration: none; }
+.page-dash-obituaries .obit-map-link:hover { background: #f1f4f0; }
+.page-dash-obituaries .obit-gallery-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 13px; }
+.page-dash-obituaries .obit-gallery-item { display: flex; min-width: 0; flex-direction: column; gap: 4px; color: #5c6b60; text-decoration: none; }
+.page-dash-obituaries .obit-gallery-item > span { position: relative; height: 105px; overflow: hidden; border-radius: 11px; background: #eceee9; }
+.page-dash-obituaries .obit-gallery-item img { object-fit: cover; filter: saturate(.72); transition: transform .25s ease; }
+.page-dash-obituaries .obit-gallery-item:hover img { transform: scale(1.04); }
+.page-dash-obituaries .obit-gallery-item strong { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.page-dash-obituaries .obit-gallery-item small { color: #929b94; font-size: 8px; }
+.page-dash-obituaries .obit-cause-card { border: 1px solid #e4e8e3; border-radius: 14px; background: #fafbf9; padding: 13px; }
+.page-dash-obituaries .obit-cause-card strong { display: block; margin-top: 7px; color: #536359; font-size: 12px; }
+.page-dash-obituaries .obit-cause-card p { color: #7e8981; font-size: 10px; }
+.page-dash-obituaries .obit-empty-state .obit-inline-link { padding-left: 0; }
+.page-dash-obituaries .obit-wizard .obit-stepper { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin: 0 0 20px; padding: 0; list-style: none; }
+.page-dash-obituaries .obit-stepper li { display: flex; align-items: center; gap: 5px; color: #929b94; font-size: 8px; line-height: 1.2; }
+.page-dash-obituaries .obit-stepper li span { display: grid; width: 22px; height: 22px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #ecefea; color: #79867c; font-size: 9px; font-weight: 800; }
+.page-dash-obituaries .obit-stepper li.is-current { color: #586d5d; font-weight: 800; }
+.page-dash-obituaries .obit-stepper li.is-current span { background: #dde7dc; color: #4b6651; }
+.page-dash-obituaries .obit-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+.page-dash-obituaries .obit-full { grid-column: 1/-1; }
+.page-dash-obituaries .obit-form-error { margin: 12px 0 0; color: #9a5549; font-size: 10px; }
+.page-dash-obituaries .obit-confirm { display: grid; gap: 14px; }
+.page-dash-obituaries .obit-confirm-card { display: flex; align-items: center; gap: 11px; border: 1px solid #e6e9e5; border-radius: 14px; background: #f8f9f6; padding: 11px; }
+.page-dash-obituaries .obit-confirm-card .obit-avatar { width: 48px; height: 48px; border-radius: 14px; }
+.page-dash-obituaries .obit-confirm-card > div { display: flex; flex-direction: column; gap: 4px; }
+.page-dash-obituaries .obit-confirm-card strong { color: #4d6054; font-size: 11px; }
+.page-dash-obituaries .obit-confirm-card span:not(.obit-avatar) { color: #89948c; font-size: 9px; }
+.page-dash-obituaries .obit-confirm-check { display: flex; align-items: flex-start; gap: 8px; color: #68766d; font-size: 10px; line-height: 1.5; }
+.page-dash-obituaries .obit-confirm-check input { margin-top: 1px; accent-color: #657b69; }
+.page-dash-obituaries .obit-wizard-footer,.page-dash-obituaries .obit-modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 19px; border-top: 1px solid #ecefeb; padding-top: 13px; }
+.page-dash-obituaries .obit-wizard-footer > span { color: #8b958e; font-size: 9px; }
+.page-dash-obituaries .obit-quiet-button { min-height: 38px; }
+.page-dash-obituaries .obit-wizard-footer .obit-primary-button,.page-dash-obituaries .obit-modal-actions .obit-primary-button { min-height: 38px; }
+.page-dash-obituaries .obit-suggest-name { align-self: flex-start; border: 0; background: transparent; padding: 0; color: #697b6e; font-size: 9px; font-weight: 750; text-decoration: underline; cursor: pointer; }
+.page-dash-obituaries .obit-compose-form { display: grid; gap: 12px; }
+.page-dash-obituaries .obit-modal-actions { margin-top: 2px; }
+.page-dash-obituaries :focus-visible { outline: 3px solid #b3aab4; outline-offset: 2px; }
+@media (max-width: 850px) { .page-dash-obituaries .obit-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .page-dash-obituaries .obit-hero { grid-template-columns: minmax(0,1fr) 210px; } }
+@media (max-width: 600px) { .page-dash-obituaries .obit-hero { grid-template-columns: 1fr; gap: 20px; padding: 22px; } .page-dash-obituaries .obit-remembered { border-top: 1px solid #d4d9d5; border-left: 0; padding: 16px 0 0; } .page-dash-obituaries .obit-card-grid { grid-template-columns: 1fr; } .page-dash-obituaries .obit-section-heading { align-items: flex-start; flex-direction: column; } .page-dash-obituaries .obit-anniversary-card,.page-dash-obituaries .obit-wall-heading { align-items: flex-start; flex-direction: column; } .page-dash-obituaries .obit-anniversary-card .obit-button { width: 100%; } .page-dash-obituaries .obit-archive-filters .obit-field { width: 100%; } .page-dash-obituaries .obit-archive-filters > span { margin: 0; } .page-dash-obituaries .obit-detail-tabs { flex-wrap: nowrap; overflow-x: auto; } .page-dash-obituaries .obit-detail-tabs button { flex: 0 0 auto; } .page-dash-obituaries .obit-form-grid { grid-template-columns: 1fr; } .page-dash-obituaries .obit-full { grid-column: auto; } .page-dash-obituaries .obit-stepper { grid-template-columns: repeat(2,minmax(0,1fr)); } .page-dash-obituaries .obit-pending-message { align-items: flex-start; flex-direction: column; } }
+@media print { body:has(.page-dash-obituaries) * { visibility: hidden !important; } .page-dash-obituaries #archive,.page-dash-obituaries #archive *,.page-dash-obituaries .obit-hero,.page-dash-obituaries .obit-hero * { visibility: visible !important; } .page-dash-obituaries #archive { position: absolute; top: 0; left: 0; width: 100%; } .page-dash-obituaries .obit-section-nav,.page-dash-obituaries .obit-button,.page-dash-obituaries .obit-text-button,.page-dash-obituaries .obit-archive-filters,.page-dash-obituaries .obit-print-note { display: none !important; } .page-dash-obituaries .obit-card,.page-dash-obituaries .obit-archive-list { box-shadow: none; } }

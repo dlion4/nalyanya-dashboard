@@ -4,14 +4,13 @@ import { AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Plus, Users } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePrefs } from "@/components/shell/PrefsProvider";
 import { GEN_HEX } from "@/components/ui/PrimitivesA";
 import { useToast } from "@/components/ui/Toast";
 import { useHeritageLineageData } from "@/lib/query/data";
 import { getFamilyGraph, LAYOUT, type FamilyGraph } from "@/lib/family/graph";
 import type { AuditEntry, Branch } from "@/types/family";
-import type { SceneCommand } from "@/views/dashboard/lineage/scene/LineageScene";
 import { ActionDialog, ACTION_KINDS, AuditDialog, ShortcutsDialog, type ActionKind } from "@/views/dashboard/lineage/LineageDialogs";
 import { AuditPanel } from "@/views/dashboard/lineage/AuditPanel";
 import { AccessPanel, Sayings } from "@/views/dashboard/lineage/SayingsAndAccess";
@@ -62,48 +61,24 @@ function Legend({ graph }: { graph: FamilyGraph }) {
   );
 }
 
-/** T-2 · Lineage — the 3D family tree page. Every control is URL state (shareable, back-button safe). */
+/** T-2 · Lineage — the family card explorer and lineage records. */
 export function LineagePage() {
 
   const { AUDIT_SEED } = useHeritageLineageData();  const graph = useMemo(() => getFamilyGraph(), []);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { calmMotion, elder } = usePrefs();
+  const { elder } = usePrefs();
   const { notify } = useToast();
 
   const [audit, setAudit] = useState<AuditEntry[]>(AUDIT_SEED);
   const [extraBranches, setExtraBranches] = useState<Branch[]>([]);
-  const [command, setCommand] = useState<SceneCommand>(null);
-  const nonce = useRef(0);
-
-  const genParam = searchParams.get("gen");
-  const branchParam = searchParams.get("branch");
   const focusParam = searchParams.get("focus");
   const atParam = searchParams.get("at");
-  const rotateParam = searchParams.get("rotate");
   const whereParam = searchParams.get("where");
-  const modeParam = searchParams.get("mode");
   const actParam = searchParams.get("act");
   const auditParam = searchParams.get("audit");
   const helpParam = searchParams.get("help");
-
-  const visibleGens = useMemo<number[] | null>(() => {
-    if (!genParam) return null;
-    const list = genParam.split(",").map(Number).filter((g) => graph.generations.includes(g));
-    return list.length > 0 ? list : null;
-  }, [genParam, graph]);
-
-  const allBranchIds = useMemo(
-    () => [...graph.branches.map((b) => b.id), ...extraBranches.map((b) => b.id)],
-    [graph, extraBranches],
-  );
-
-  const visibleBranches = useMemo<string[] | null>(() => {
-    if (!branchParam) return null;
-    const list = branchParam.split(",").filter((id) => allBranchIds.includes(id));
-    return list.length > 0 ? list : null;
-  }, [branchParam, allBranchIds]);
 
   const focusKey = useMemo<string | null>(() => {
     if (!focusParam || !graph.memberById.has(focusParam)) return null;
@@ -112,9 +87,7 @@ export function LineagePage() {
   }, [focusParam, atParam, graph]);
 
   const inspectedId = focusKey ? focusKey.split("@")[0] : null;
-  const rotateOn = rotateParam !== "0";
   const showWhere = whereParam === "1";
-  const use2d = modeParam === "2d" || calmMotion;
   const actKind = ACTION_KINDS.find((k) => k === actParam) ?? null;
   const helpOpen = helpParam === "1";
   const auditEntry = audit.find((e) => e.id === auditParam) ?? null;
@@ -136,48 +109,15 @@ export function LineagePage() {
   );
 
   const pick = useCallback((memberId: string, branchId?: string) => update({ focus: memberId, at: branchId ?? null }, "push"), [update]);
-  const navigate = useCallback((memberId: string) => update({ focus: memberId, at: null }, "replace"), [update]);
   const closeInspector = useCallback(() => update({ focus: null, at: null }, "replace"), [update]);
-
-  const fitCommand = useCallback((kind: "family" | "branch" | "reset", branchId?: string) => {
-    nonce.current += 1;
-    setCommand({ kind, branchId, nonce: nonce.current });
-  }, []);
 
   const scrollToTree = () => document.getElementById("tree")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const openBranch = (branchId: string) => {
-    fitCommand("branch", branchId);
+    const branch = [...graph.branches, ...extraBranches].find((item) => item.id === branchId);
+    if (branch) pick(branch.founderId);
     scrollToTree();
   };
-
-  const runCommand = (kind: "family" | "branch" | "reset") => {
-    if (kind !== "branch") {
-      fitCommand(kind);
-      return;
-    }
-    const branchId =
-      visibleBranches?.length === 1 ? visibleBranches[0] : focusKey ? graph.nodeByKey.get(focusKey)?.branchId : undefined;
-    if (!branchId) {
-      notify({ title: "Choose a branch first", body: "Tap a branch chip, or select a family member, then fit the branch.", tone: "info" });
-      return;
-    }
-    fitCommand("branch", branchId);
-  };
-
-  const toggleGen = (g: number) => {
-    const current = visibleGens ?? graph.generations;
-    const next = current.includes(g) ? current.filter((x) => x !== g) : [...current, g].sort((a, b) => a - b);
-    update({ gen: next.length === 0 || next.length === graph.generations.length ? null : next.join(",") });
-  };
-
-  const toggleBranch = (id: string) => {
-    const current = visibleBranches ?? allBranchIds;
-    const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
-    update({ branch: next.length === 0 || next.length === allBranchIds.length ? null : next.join(",") });
-  };
-
-  const clearFilters = () => update({ gen: null, branch: null });
 
   const openAct = (kind: ActionKind) => update({ act: kind }, "push");
   const closeAct = () => update({ act: null }, "replace");
@@ -244,44 +184,17 @@ export function LineagePage() {
           <p className="ny-eyebrow">S2–S4 · Explore the tree</p>
           <h2 className="ny-title mt-2 text-3xl sm:text-4xl">Walk the tree, branch by branch</h2>
           <p className="mt-2 max-w-2xl text-text-secondary">
-            Search, filter and orbit. Click anyone to dolly in and open their profile. Every control lives in the URL, so a view can be shared
-            or bookmarked.
+            Browse verified relatives in a spacious card view, switch between kin, relatives, and friends, then move through each branch. Add-member entries are a local preview until shared family records are connected.
           </p>
         </div>
 
-        <ControlRail
-          graph={graph}
-          visibleGens={visibleGens}
-          visibleBranches={visibleBranches}
-          showWhere={showWhere}
-          rotateOn={rotateOn}
-          use2d={use2d}
-          calm={calmMotion}
-          onPick={(id) => pick(id)}
-          onToggleGen={toggleGen}
-          onToggleBranch={toggleBranch}
-          onClearFilters={clearFilters}
-          onToggleWhere={toggleWhere}
-          onToggleRotate={() => update({ rotate: rotateOn ? "0" : null })}
-          onToggle2d={() => update({ mode: modeParam === "2d" ? null : "2d" })}
-          onCommand={runCommand}
-        />
+        <ControlRail graph={graph} onPick={(id) => pick(id)} />
 
         <CanvasStage
+          key={focusKey ?? "family-root"}
           graph={graph}
           focusKey={focusKey}
-          visibleGens={visibleGens}
-          visibleBranches={visibleBranches}
-          showWhere={showWhere}
-          rotateOn={rotateOn}
-          use2d={use2d}
-          calm={calmMotion}
-          command={command}
           onPick={(id, branchId) => pick(id, branchId)}
-          onNavigate={navigate}
-          onCommand={runCommand}
-          onToggleWhere={toggleWhere}
-          onHelp={openHelp}
           inspector={
             <AnimatePresence>
               {inspectedId && (

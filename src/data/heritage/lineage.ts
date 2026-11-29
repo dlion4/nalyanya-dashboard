@@ -9,7 +9,7 @@ export const LINEAGE_HEADLINE = {
   title: "The Nalyanya Family Tree",
   motto: "Umoja ni nguvu",
   mottoMeaning: "Unity is strength",
-  lede: "Rooted at Mzee Victor Nalyanya in Kimilili. Orbit the tree, dolly into any branch, and find every place where you belong.",
+  lede: "Rooted at Mzee Victor Nalyanya in Kimilili. Follow one clear generation at a time, with simple cards for family relationships and profiles.",
 };
 
 /** Multi-presence: the Family Head also holds these positions in other branches. */
