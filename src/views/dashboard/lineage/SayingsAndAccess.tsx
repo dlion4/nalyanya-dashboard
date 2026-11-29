@@ -67,8 +67,8 @@ export function AccessPanel({ onHelp }: { onHelp: () => void }) {
         <p className="ny-eyebrow">S11 · Old and young, together</p>
         <h2 className="ny-title text-3xl sm:text-4xl">Made for every hand that holds a phone</h2>
         <p className="text-base leading-relaxed text-text-secondary">
-          Elder Mode enlarges the type and every button, shows a calm 2D tree with the same navigation, and pauses the slow orbit. Every node is
-          announced by name, role and generation, and the whole tree works with the keyboard.
+          Elder Mode enlarges the type and every button, then switches to a calm 2D tree. The 3D family view stays fixed at a readable size, with
+          clear Back and Family roots controls; a profile opens only when its View profile button is pressed.
         </p>
         <div className="flex flex-wrap items-center gap-2 pt-2">
           <button type="button" onClick={onHelp} className="ny-btn ny-btn-ghost ny-btn-sm">
@@ -104,7 +104,7 @@ export function AccessPanel({ onHelp }: { onHelp: () => void }) {
         <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-text-secondary">
           <li>• 18px base type and 56px touch targets</li>
           <li>• 2D tree with identical clicks, search and filters</li>
-          <li>• Slow orbit and 3D motion paused</li>
+          <li>• Fixed-size 3D family cards; calm 2D tree in Elder Mode</li>
         </ul>
       </div>
     </section>

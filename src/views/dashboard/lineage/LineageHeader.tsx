@@ -53,7 +53,7 @@ export function LineageHeader({
               {LINEAGE_HEADLINE.motto} · {LINEAGE_HEADLINE.mottoMeaning}
             </span>
             <span className="ny-chip">Rooted in Kimilili, Bungoma</span>
-            <span className="ny-chip ny-chip-success">Live 3D canvas</span>
+            <span className="ny-chip ny-chip-success">Family card explorer</span>
           </div>
 
           <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">

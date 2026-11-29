@@ -472,16 +472,19 @@ export type NewCause = {
   deadline: string;
   scope: string;
   payout: string;
+  branch?: string;
 };
 
 export function CreateCauseWizard({
   open,
   onClose,
   onPublish,
+  prefill,
 }: {
   open: boolean;
   onClose: () => void;
   onPublish: (c: NewCause) => void;
+  prefill?: Partial<NewCause> | null;
 }) {
   const [step, setStep] = useState(0);
   const [title, setTitle] = useState("");
@@ -498,16 +501,22 @@ export function CreateCauseWizard({
     if (!open) return;
     const t = window.setTimeout(() => {
       setStep(0);
-      setTitle("");
-      setBeneficiary("");
-      setGoal("150000");
+      setTitle(prefill?.title ?? "");
+      setPurpose(prefill?.purpose ?? "harambee");
+      setBeneficiary(prefill?.beneficiary ?? "");
+      setGoal(prefill?.goal !== undefined ? String(prefill.goal) : prefill?.purpose === "funeral" ? "" : "150000");
+      const suggestedDeadline = new Date();
+      suggestedDeadline.setDate(suggestedDeadline.getDate() + 30);
+      setDeadline(prefill?.deadline ?? (prefill?.purpose === "funeral" ? "" : suggestedDeadline.toISOString().slice(0, 10)));
+      setScope(prefill?.scope ?? "All the family");
+      setDest(prefill?.payout?.split(" · ").slice(1).join(" · ") ?? "M-Pesa ···· 7890");
       setPublishing(false);
     }, 0);
     return () => window.clearTimeout(t);
-  }, [open]);
+  }, [open, prefill]);
 
   const goalN = Number(goal.replace(/[^0-9]/g, "")) || 0;
-  const canNext = step === 0 ? title.trim().length > 4 && beneficiary.trim().length > 2 : step === 1 ? goalN >= 1000 : true;
+  const canNext = step === 0 ? title.trim().length > 4 && beneficiary.trim().length > 2 : step === 1 ? goalN >= 1000 && Boolean(deadline) : true;
 
   return (
     <Modal
@@ -534,7 +543,7 @@ export function CreateCauseWizard({
               onClick={() => {
                 setPublishing(true);
                 window.setTimeout(() => {
-                  onPublish({ title, purpose, beneficiary, goal: goalN, deadline, scope, payout: `${channelLabel[channel]} · ${dest}` });
+                  onPublish({ title, purpose, beneficiary, goal: goalN, deadline, scope, payout: `${channelLabel[channel]} · ${dest}`, branch: prefill?.branch });
                   setPublishing(false);
                   onClose();
                 }, 800);
@@ -644,6 +653,7 @@ export function CreateCauseWizard({
           <dl className="divide-y divide-[color:var(--color-border-subtle)] text-sm">
             {[
               ["Purpose", purposeLabel[purpose]],
+              ["Branch", prefill?.branch ?? "All branches"],
               ["Beneficiary", beneficiary],
               ["Goal", kes(goalN)],
               ["Deadline", deadline],

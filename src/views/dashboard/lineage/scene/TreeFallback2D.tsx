@@ -18,6 +18,8 @@ interface Props {
   mini?: boolean;
 }
 
+const stableCoord = (value: number) => Number(value.toFixed(5));
+
 function isShown(node: GraphNode, gens: number[] | null, branches: string[] | null): boolean {
   return (!gens || gens.includes(node.generation)) && (!branches || branches.includes(node.branchId));
 }
@@ -31,7 +33,8 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
     let maxX = -Infinity;
     let minY = Infinity;
     let maxY = -Infinity;
-    for (const n of graph.nodes) {
+    const nodesInView = graph.nodes.filter((node) => isShown(node, visibleGens, visibleBranches));
+    for (const n of nodesInView.length ? nodesInView : graph.nodes) {
       const x = n.pos[0];
       const y = -n.pos[1];
       minX = Math.min(minX, x);
@@ -40,8 +43,8 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
       maxY = Math.max(maxY, y);
     }
     const pad = 1.6;
-    return { x: minX - pad, y: minY - pad, w: maxX - minX + pad * 2, h: maxY - minY + pad * 2 };
-  }, [graph]);
+    return { x: stableCoord(minX - pad), y: stableCoord(minY - pad), w: stableCoord(maxX - minX + pad * 2), h: stableCoord(maxY - minY + pad * 2) };
+  }, [graph, visibleGens, visibleBranches]);
 
   const focusNode = focusKey ? graph.nodeByKey.get(focusKey) : undefined;
   const related = useMemo<Set<string> | null>(() => {
@@ -70,7 +73,7 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
   return (
     <div className="absolute inset-0 overflow-auto ny-scroll">
       <svg
-        viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
+        viewBox={`${stableCoord(box.x)} ${stableCoord(box.y)} ${stableCoord(box.w)} ${stableCoord(box.h)}`}
         role="group"
         aria-label="Family tree, 2D view. Select a person to open their profile."
         style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%`, minWidth: "100%", minHeight: "100%" }}
@@ -87,10 +90,10 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
           return (
             <line
               key={link.toKey}
-              x1={link.from[0]}
-              y1={-link.from[1]}
-              x2={link.to[0]}
-              y2={-link.to[1]}
+              x1={stableCoord(link.from[0])}
+              y1={stableCoord(-link.from[1])}
+              x2={stableCoord(link.to[0])}
+              y2={stableCoord(-link.to[1])}
               stroke={BRANCH_BY_ID[link.branchId]?.color ?? "#D4A437"}
               strokeWidth={0.07}
               strokeOpacity={related ? (linked ? 0.95 : 0.1) : 0.6}
@@ -105,10 +108,10 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
           return (
             <line
               key={`${link.fromKey}|${link.toKey}`}
-              x1={link.from[0]}
-              y1={-link.from[1]}
-              x2={link.to[0]}
-              y2={-link.to[1]}
+              x1={stableCoord(link.from[0])}
+              y1={stableCoord(-link.from[1])}
+              x2={stableCoord(link.to[0])}
+              y2={stableCoord(-link.to[1])}
               stroke="#F4A07A"
               strokeWidth={0.09}
               strokeDasharray="0.3 0.2"
@@ -121,10 +124,10 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
           graph.presenceLinks.map((link) => (
             <line
               key={link.toKey}
-              x1={link.from[0]}
-              y1={-link.from[1]}
-              x2={link.to[0]}
-              y2={-link.to[1]}
+              x1={stableCoord(link.from[0])}
+              y1={stableCoord(-link.from[1])}
+              x2={stableCoord(link.to[0])}
+              y2={stableCoord(-link.to[1])}
               stroke="#F4D27A"
               strokeWidth={0.1}
               strokeDasharray="0.4 0.25"
@@ -139,7 +142,7 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
           const me = node.id === CURRENT_USER_ID;
           const dim = related !== null && !related.has(node.id);
           const label = node.kind === "presence" ? `Also: ${node.label}` : node.label;
-          const showLabel = focused || me || node.id === LAYOUT.root || (showWhere && node.kind === "presence") || (mini && node.id === LAYOUT.root);
+          const showLabel = focused || me || node.id === LAYOUT.root || node.generation === graph.generations[0] || (showWhere && node.kind === "presence") || (mini && node.id === LAYOUT.root);
           const r = node.kind === "presence" ? 0.22 : node.radius * 1.15;
           return (
             <g
@@ -153,10 +156,10 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
               opacity={dim ? 0.2 : 1}
             >
               <title>{`${node.member.preferredName} ${node.member.lastName} · ${label}`}</title>
-              {(focused || me) && <circle cx={node.pos[0]} cy={-node.pos[1]} r={r * 1.9} fill="none" stroke="#F4D27A" strokeWidth={0.08} />}
+              {(focused || me) && <circle cx={stableCoord(node.pos[0])} cy={stableCoord(-node.pos[1])} r={r * 1.9} fill="none" stroke="#F4D27A" strokeWidth={0.08} />}
               <circle
-                cx={node.pos[0]}
-                cy={-node.pos[1]}
+                cx={stableCoord(node.pos[0])}
+                cy={stableCoord(-node.pos[1])}
                 r={r}
                 fill={node.kind === "presence" ? "#F4D27A" : color}
                 stroke={focused ? "#ffffff" : "#0b1f17"}
@@ -164,8 +167,8 @@ export default function TreeFallback2D({ graph, focusKey, visibleGens, visibleBr
               />
               {showLabel && (
                 <text
-                  x={node.pos[0]}
-                  y={-node.pos[1] - r - 0.35}
+                  x={stableCoord(node.pos[0])}
+                  y={stableCoord(-node.pos[1] - r - 0.35)}
                   textAnchor="middle"
                   fontSize={0.38}
                   fill="#fffdf7"

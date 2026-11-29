@@ -21,7 +21,7 @@ import { type AuditEntry, type Cause, type Channel, type ConStatus, type Contrib
 import { useContributionsData } from "@/lib/query/data";
 import { CountUp, Reveal, Ring } from "@/components/ui/primitives";
 import { Modal, useToast } from "@/components/ui/overlay";
-import { CreateCauseWizard, ContributeWizard, type ContributeResult } from "@/components/contributions/wizards";
+import { CreateCauseWizard, ContributeWizard, type ContributeResult, type NewCause } from "@/components/contributions/wizards";
 import {
   AuditDetailModal,
   BroadcastModal,
@@ -68,6 +68,7 @@ export default function ContributionsPage() {
   const [contributeOpen, setContributeOpen] = useState(false);
   const [preselect, setPreselect] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
+  const [createPrefill, setCreatePrefill] = useState<Partial<NewCause> | null>(null);
   const [drawerCause, setDrawerCause] = useState<Cause | null>(null);
   const [receipt, setReceipt] = useState<(Contribution & { note?: string }) | null>(null);
   const [payout, setPayout] = useState<Payout | null>(null);
@@ -81,6 +82,29 @@ export default function ContributionsPage() {
   const [deleteCause, setDeleteCause] = useState<Cause | null>(null);
   const [activeSec, setActiveSec] = useState("s1");
   const [tabView, setTabView] = useState<"cards" | "table">("cards");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const causeId = params.get("cause");
+    const directCause = causeId ? seedCauses.find((cause) => cause.id === causeId) : undefined;
+    if (directCause) {
+      const timer = window.setTimeout(() => setDrawerCause(directCause), 0);
+      return () => window.clearTimeout(timer);
+    }
+    if (params.get("newCause") !== "funeral") return;
+    const beneficiary = params.get("beneficiary") ?? "";
+    const timer = window.setTimeout(() => {
+      setPurpose("funeral");
+      setCreatePrefill({
+        purpose: "funeral",
+        title: params.get("title") ?? (beneficiary ? `Funeral support · ${beneficiary}` : "Funeral support"),
+        beneficiary,
+        branch: params.get("branch") ?? undefined,
+      });
+      setCreateOpen(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [seedCauses]);
 
   /* scroll spy for the film rail */
   useEffect(() => {
@@ -152,7 +176,7 @@ export default function ContributionsPage() {
     });
   };
 
-  const handlePublish = (c: { title: string; purpose: Cause["purpose"]; beneficiary: string; goal: number; deadline: string; scope: string; payout: string }) => {
+  const handlePublish = (c: NewCause) => {
     const next: Cause = {
       id: `c${causes.length + 1}`,
       ref: `NY-CON-2025-004${50 + causes.length}`,
@@ -164,7 +188,7 @@ export default function ContributionsPage() {
       contributors: 0,
       deadline: c.deadline,
       status: "open",
-      branch: "Nairobi",
+      branch: c.branch ?? "Nairobi",
       organizer: "Peter Wanyama Nalyanya",
       image: "/images/contrib-hero.jpg",
       blurb: `Newly published by Peter Wanyama — ${c.scope.toLowerCase()}.`,
@@ -763,7 +787,7 @@ export default function ContributionsPage() {
 
       {/* ================= OVERLAYS ================= */}
       <ContributeWizard open={contributeOpen} onClose={() => setContributeOpen(false)} preselect={preselect} onDone={handleDone} />
-      <CreateCauseWizard open={createOpen} onClose={() => setCreateOpen(false)} onPublish={handlePublish} />
+      <CreateCauseWizard open={createOpen} onClose={() => setCreateOpen(false)} onPublish={handlePublish} prefill={createPrefill} />
 
       <CauseDrawer
         cause={drawerCause}
